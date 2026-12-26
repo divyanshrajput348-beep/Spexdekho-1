@@ -1,0 +1,493 @@
+>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>BMWCRAZE | Beyond Performance</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--red:#ed1424;--white:#fff;--muted:#999}
+body{background:#050505;color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+section{scroll-margin-top:75px}
+
+/* NAVIGATION */
+nav{
+ position:fixed;top:0;left:0;width:100%;height:72px;
+ padding:0 7%;display:flex;justify-content:space-between;
+ align-items:center;z-index:100;
+ background:rgba(0,0,0,.78);backdrop-filter:blur(15px);
+ border-bottom:1px solid #222
+}
+.logo{font-size:22px;font-weight:1000;letter-spacing:2px}
+.logo span{color:var(--red)}
+.navlinks{display:flex;gap:25px}
+.navlinks a{font-size:11px;letter-spacing:1px;color:#ccc}
+.navlinks a:hover{color:var(--red)}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+
+/* HEADLIGHT INTRO */
+.intro{
+ height:100svh;min-height:620px;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;overflow:hidden;background:#020203;
+ isolation:isolate
+}
+.car-bg{
+ position:absolute;inset:0;z-index:-2;
+ background:
+ linear-gradient(0deg,#050505 0%,transparent 70%),
+ linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.1),rgba(0,0,0,.7)),
+ url("https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=2000&q=90")
+ center/cover;
+ filter:brightness(.08) saturate(.7);
+ animation:revealCar 5s 1s forwards
+}
+.darkness{
+ position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:#000;animation:darkFade 2.8s 1.2s forwards
+}
+.headlight{
+ position:absolute;top:43%;width:35%;height:9px;
+ background:#fff;filter:blur(13px);
+ opacity:0;box-shadow:0 0 35px 15px #dceeff;
+ animation:lightOn 1.3s 1.5s forwards
+}
+.headlight.left{left:0;transform:rotate(8deg);transform-origin:left}
+.headlight.right{right:0;transform:rotate(-8deg);transform-origin:right}
+.intro-content{
+ opacity:0;transform:translateY(25px);
+ animation:textReveal 1.4s 3s forwards;padding:20px
+}
+.eyebrow{font-size:10px;letter-spacing:7px;color:#ff3543}
+.intro h1{
+ font-size:clamp(48px,10vw,112px);
+ font-weight:1000;letter-spacing:-4px;margin:20px 0
+}
+.intro h1 span{color:var(--red)}
+.intro p{font-size:12px;letter-spacing:5px;color:#ccc}
+.red-btn{
+ display:inline-block;margin-top:32px;padding:16px 30px;
+ background:var(--red);color:white;font-size:11px;
+ font-weight:bold;letter-spacing:2px;transition:.3s
+}
+.red-btn:hover{background:white;color:black}
+.scroll{
+ position:absolute;bottom:30px;font-size:10px;
+ letter-spacing:4px;color:#aaa;animation:float 2s infinite
+}
+@keyframes revealCar{to{filter:brightness(.65) saturate(.85)}}
+@keyframes darkFade{to{opacity:0}}
+@keyframes lightOn{to{opacity:1}}
+@keyframes textReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes float{50%{transform:translateY(9px)}}
+
+/* DASHBOARD */
+.dashboard{
+ padding:100px 7%;
+ background:linear-gradient(140deg,#111,#070707 65%)
+}
+.label{color:var(--red);font-size:10px;letter-spacing:5px;font-weight:bold}
+.heading{font-size:clamp(30px,6vw,55px);margin:16px 0 35px;font-weight:900}
+.instrument{
+ max-width:1050px;margin:auto;background:
+ radial-gradient(ellipse at center,#202329,#08090c 75%);
+ border:1px solid #454545;border-top:3px solid var(--red);
+ border-radius:20px;padding:30px 20px;
+ box-shadow:0 20px 80px #000, inset 0 0 40px #000;
+}
+.dash-top{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.dash-brand{font-size:19px;font-weight:900;letter-spacing:3px}
+.dash-brand span{color:var(--red)}
+.live{font-size:9px;color:#51e6a0;letter-spacing:2px}
+.gauges{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:15px;max-width:680px;margin:30px auto
+}
+.gauge{position:relative;width:100%;max-width:300px;margin:auto}
+.gauge svg{width:100%;overflow:visible}
+.gauge-track{fill:none;stroke:#34383d;stroke-width:10}
+.gauge-progress{
+ fill:none;stroke:var(--red);stroke-width:10;
+ stroke-linecap:round;stroke-dasharray:283;
+ stroke-dashoffset:283;transition:stroke-dashoffset 1.5s
+}
+.gauge-number{
+ position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);
+ font-size:clamp(30px,7vw,47px);font-weight:bold
+}
+.gauge-unit{
+ position:absolute;top:65%;left:50%;transform:translateX(-50%);
+ color:#aaa;font-size:9px;letter-spacing:2px
+}
+.gauge-name{text-align:center;font-size:10px;color:#aaa;letter-spacing:3px;margin-top:-10px}
+.dash-bottom{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ border-top:1px solid #363636;padding-top:25px;gap:10px;text-align:center
+}
+.dash-data strong{display:block;font-size:22px;color:white}
+.dash-data small{font-size:9px;color:#888;letter-spacing:2px}
+.gear{color:var(--red)!important}
+.dash-note{text-align:center;color:#777;font-size:9px;margin-top:24px;letter-spacing:1px}
+
+/* ANALYTICS */
+.analytics{padding:95px 7%;background:#090909}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.stat{
+ background:linear-gradient(145deg,#191919,#0b0b0b);
+ border:1px solid #292929;padding:30px 12px;text-align:center;
+ border-radius:10px;transition:.3s
+}
+.stat:hover{border-color:var(--red);transform:translateY(-5px)}
+.stat h3{font-size:clamp(23px,5vw,40px);color:var(--red)}
+.stat p{font-size:9px;color:#aaa;letter-spacing:2px;margin-top:12px}
+.goal{margin-top:25px;padding:25px;background:#151515;border-radius:10px}
+.goal-line{display:flex;justify-content:space-between;font-size:11px;gap:10px}
+.bar{height:6px;background:#333;border-radius:20px;margin-top:17px;overflow:hidden}
+.bar span{height:100%;display:block;width:2.4%;background:var(--red)}
+
+/* VIDEOS */
+.videos{padding:100px 7%;background:#111}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.video{
+ border:1px solid #303030;background:#0a0a0a;
+ border-radius:10px;overflow:hidden;transition:.4s
+}
+.video:hover{transform:translateY(-8px);border-color:var(--red)}
+.thumb{height:200px;background-size:cover;background-position:center;position:relative}
+.play{
+ position:absolute;inset:0;display:grid;place-items:center;
+ background:#0004;font-size:35px;color:white
+}
+.video-info{padding:20px}
+.video-info h3{font-size:17px;margin-bottom:10px}
+.video-info p{font-size:10px;color:#888}
+.video-info a{display:inline-block;color:var(--red);margin-top:20px;font-size:10px;font-weight:bold}
+
+/* ABOUT */
+.about{
+ padding:110px 8%;text-align:center;
+ background:linear-gradient(135deg,#171717,#050505)
+}
+.about h2{font-size:clamp(32px,7vw,65px);margin:20px 0}
+.about h2 span{color:var(--red)}
+.about p{max-width:650px;margin:auto;color:#aaa;line-height:2;font-size:13px}
+.cta{text-align:center;padding:90px 20px;background:#0a0a0a}
+.cta h2{font-size:clamp(30px,7vw,60px)}
+.cta p{color:#999;margin-top:15px;font-size:12px}
+footer{text-align:center;padding:35px 15px;border-top:1px solid #252525;color:#777;font-size:10px;line-height:2.2}
+footer span{color:var(--red)}
+
+/* SCROLL ANIMATION */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s,transform .9s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:700px){
+ nav{padding:0 5%;height:65px}
+ .menu{display:block}
+ .navlinks{
+  display:none;position:absolute;top:65px;left:0;width:100%;
+  background:#101010;flex-direction:column;padding:25px;
+  border-bottom:1px solid #333
+ }
+ .navlinks.open{display:flex}
+ .navlinks a{padding:10px}
+ .intro{min-height:550px}
+ .intro h1{letter-spacing:-2px}
+ .headlight{top:40%;width:45%}
+ .dashboard,.analytics,.videos{padding:75px 5%}
+ .instrument{padding:22px 10px}
+ .gauges{gap:5px}
+ .dash-bottom{gap:4px}
+ .dash-data strong{font-size:17px}
+ .dash-data small{font-size:8px}
+ .stats{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .thumb{height:210px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .intro-content{opacity:1;transform:none}
+ .car-bg{filter:brightness(.55)}
+ .darkness{display:none}
+ .headlight{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+ <div class="logo">BMW<span>CRAZE</span></div>
+ <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
+ <div class="navlinks" id="links">
+  <a href="#dashboard">DASHBOARD</a>
+  <a href="#stats">GROWTH</a>
+  <a href="#videos">VIDEOS</a>
+  <a href="#about">ABOUT</a>
+ </div>
+</nav>
+
+<!-- CINEMATIC HEADLIGHT INTRO -->
+<section class="intro">
+ <div class="car-bg"></div>
+ <div class="darkness"></div>
+ <div class="headlight left"></div>
+ <div class="headlight right"></div>
+
+ <div class="intro-content">
+  <div class="eyebrow">WELCOME TO THE WORLD OF PERFORMANCE</div>
+  <h1>BMW<span>CRAZE</span></h1>
+  <p>POWER • PRECISION • PERFECTION</p>
+  <a href="#dashboard" class="red-btn">START THE EXPERIENCE →</a>
+ </div>
+ <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<!-- DIGITAL INSTRUMENT CLUSTER -->
+<section class="dashboard" id="dashboard">
+ <div class="reveal">
+  <div class="label">THE DIGITAL COCKPIT</div>
+  <h2 class="heading">DRIVEN BY PERFORMANCE.</h2>
+ </div>
+
+ <div class="instrument reveal">
+  <div class="dash-top">
+   <div class="dash-brand">BMW <span>M PERFORMANCE</span></div>
+   <div class="live">● SYSTEM ONLINE</div>
+  </div>
+
+  <div class="gauges">
+
+   <!-- SPEEDOMETER -->
+   <div>
+    <div class="gauge">
+     <svg viewBox="0 0 120 120">
+      <circle class="gauge-track" cx="60" cy="60" r="45"
+       stroke-dasharray="212 283" transform="rotate(135 60 60)"/>
+      <circle class="gauge-progress" id="speedArc" cx="60" cy="60" r="45"
+       stroke-dasharray="212 283" transform="rotate(135 60 60)"/>
+     </svg>
+     <div class="gauge-number"><span id="speed">0</span></div>
+     <div class="gauge-unit">KM/H</div>
+    </div>
+    <div class="gauge-name">SPEEDOMETER</div>
+   </div>
+
+   <!-- RPM -->
+   <div>
+    <div class="gauge">
+     <svg viewBox="0 0 120 120">
+      <circle class="gauge-track" cx="60" cy="60" r="45"
+       stroke-dasharray="212 283" transform="rotate(135 60 60)"/>
+      <circle class="gauge-progress" id="rpmArc" cx="60" cy="60" r="45"
+       stroke-dasharray="212 283" transform="rotate(135 60 60)"/>
+     </svg>
+     <div class="gauge-number"><span id="rpm">0</span></div>
+     <div class="gauge-unit">RPM x1000</div>
+    </div>
+    <div class="gauge-name">TACHOMETER</div>
+   </div>
+
+  </div>
+
+  <div class="dash-bottom">
+   <div class="dash-data">
+    <strong class="gear">D</strong>
+    <small>GEAR</small>
+   </div>
+   <div class="dash-data">
+    <strong>SPORT</strong>
+    <small>DRIVING MODE</small>
+   </div>
+   <div class="dash-data">
+    <strong>100%</strong>
+    <small>VISUAL STATUS</small>
+   </div>
+  </div>
+
+  <p class="dash-note">BMW-INSPIRED DIGITAL VISUAL • SIMULATED DISPLAY</p>
+ </div>
+</section>
+
+<!-- CHANNEL GROWTH -->
+<section class="analytics" id="stats">
+ <div class="reveal">
+  <div class="label">OUR JOURNEY</div>
+  <h2 class="heading">THE GROWTH STORY.</h2>
+ </div>
+
+ <div class="stats reveal">
+  <div class="stat">
+   <h3 id="subCount">24</h3>
+   <p>SUBSCRIBERS</p>
+  </div>
+  <div class="stat">
+   <h3 id="viewCount">10K+</h3>
+   <p>TOTAL CHANNEL VIEWS</p>
+  </div>
+  <div class="stat">
+   <h3>100%</h3>
+   <p>AUTOMOTIVE PASSION</p>
+  </div>
+ </div>
+
+ <div class="goal reveal">
+  <div class="goal-line">
+   <strong>ROAD TO 1,000 SUBSCRIBERS</strong>
+   <span>2.4%</span>
+  </div>
+  <div class="bar"><span></span></div>
+  <p style="font-size:10px;color:#888;margin-top:15px">
+   Every subscriber is part of our journey.
+  </p>
+ </div>
+</section>
+
+<!-- VIDEO GALLERY -->
+<section class="videos" id="videos">
+ <div class="reveal">
+  <div class="label">CINEMATIC COLLECTION</div>
+  <h2 class="heading">MACHINES THAT INSPIRE.</h2>
+ </div>
+
+ <div class="video-grid">
+
+  <div class="video reveal">
+   <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85')">
+    <div class="play">▶</div>
+   </div>
+   <div class="video-info">
+    <h3>THE BMW M5</h3>
+    <p>THE PERFECT PERFORMANCE MACHINE</p>
+    <a href="https://www.youtube.com/@BMWCRAZE" target="_blank">WATCH NOW →</a>
+   </div>
+  </div>
+
+  <div class="video reveal">
+   <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=900&q=85')">
+    <div class="play">▶</div>
+   </div>
+   <div class="video-info">
+    <h3>THE M PERFORMANCE</h3>
+    <p>ENGINEERING MEETS EMOTION</p>
+    <a href="https://www.youtube.com/@BMWCRAZE" target="_blank">WATCH NOW →</a>
+   </div>
+  </div>
+
+  <div class="video reveal">
+   <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85')">
+    <div class="play">▶</div>
+   </div>
+   <div class="video-info">
+    <h3>THE AUTOMOTIVE WORLD</h3>
+    <p>DESIGN. POWER. LEGACY.</p>
+    <a href="https://www.youtube.com/@BMWCRAZE" target="_blank">WATCH NOW →</a>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+ <div class="reveal">
+  <div class="label">OUR IDENTITY</div>
+  <h2>NOT JUST A BRAND.<br><span>A PASSION.</span></h2>
+  <p>
+   BMWCRAZE is an independent automotive fan and creator
+   platform dedicated to the world of BMW. From legendary
+   M machines to cinematic automotive storytelling,
+   we celebrate engineering, design and performance.
+  </p>
+ </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="cta">
+ <div class="reveal">
+  <div class="label">BECOME PART OF THE JOURNEY</div>
+  <h2>JOIN THE <span style="color:#ed1424">CRAZE.</span></h2>
+  <p>THE NEXT GENERATION OF AUTOMOTIVE CONTENT.</p>
+  <a href="https://www.youtube.com/@BMWCRAZE"
+   target="_blank" class="red-btn">SUBSCRIBE NOW →</a>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">BMW<span>CRAZE</span></div>
+ <p>POWER • PRECISION • PERFECTION</p>
+ <p>© 2026 BMWCRAZE. INDEPENDENT FAN PROJECT.</p>
+ <p>Not affiliated with BMW AG.</p>
+</footer>
+
+<script>
+// MOBILE MENU
+const menu=document.getElementById("menu");
+const links=document.getElementById("links");
+
+menu.addEventListener("click",()=>{
+ links.classList.toggle("open");
+});
+
+document.querySelectorAll(".navlinks a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  links.classList.remove("open");
+ });
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+ observer.observe(el);
+});
+
+// DASHBOARD ANIMATION
+let animated=false;
+
+const dashObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting && !animated){
+   animated=true;
+   animateGauge("speed", "speedArc", 0, 100, 1800);
+   animateGauge("rpm", "rpmArc", 0, 6.5, 1800);
+  }
+ });
+},{threshold:.3});
+
+dashObserver.observe(document.querySelector(".instrument"));
+
+function animateGauge(numberId,arcId,start,end,duration){
+ const number=document.getElementById(numberId);
+ const arc=document.getElementById(arcId);
+ const startTime=performance.now();
+
+ function update(now){
+  const progress=Math.min((now-startTime)/duration,1);
+  const eased=1-Math.pow(1-progress,3);
+  const value=start+(end-start)*eased;
+  number.textContent=numberId==="rpm"?value.toFixed(1):Math.round(value);
+  arc.style.strokeDashoffset=283-(212*eased);
+
+  if(progress<1) requestAnimationFrame(update);
+ }
+ requestAnimationFrame(update);
+}
+</script>
+
+</body>
+</html>
